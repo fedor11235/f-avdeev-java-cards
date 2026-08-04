@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: f_avdeev_cards_postgres
+    container_name: cards_postgres
     environment:
       POSTGRES_DB: bank_cards
       POSTGRES_USER: postgres
@@ -13,7 +13,7 @@ services:
 
   app:
     build: .
-    container_name: f_avdeev_cards_app
+    container_name: cards_app
     depends_on:
       - postgres
     environment:
