@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: f_avdeev_cards_postgres
+    environment:
+      POSTGRES_DB: bank_cards
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - cards_pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: f_avdeev_cards_app
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/bank_cards
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: change-me-please-change-me-please-change-me
+      CRYPTO_SECRET: change-me-please-change-me-please-change-me
+    ports:
+      - "8080:8080"
+
+volumes:
+  cards_pgdata:

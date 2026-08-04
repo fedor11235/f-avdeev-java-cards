@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: Bank Cards API
+  version: 1.0.0
+paths:
+  /api/auth/register:
+    post:
+      summary: Register user
+  /api/auth/login:
+    post:
+      summary: Login user
+  /api/cards:
+    get:
+      summary: List own cards
+  /api/cards/{cardId}/balance:
+    get:
+      summary: Get balance
+  /api/transfers:
+    post:
+      summary: Transfer between own cards
+  /api/admin/cards:
+    post:
+      summary: Create card
+    get:
+      summary: List all cards
+  /api/admin/users:
+    get:
+      summary: List users
